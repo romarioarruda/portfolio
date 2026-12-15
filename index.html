@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Romário Arruda — Senior Software &amp; AI Engineer</title>
+  <meta name="description" content="Senior Software &amp; AI Engineer with 8+ years building distributed systems, autonomous AI agents and workflow automation.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Design tokens ---------- */
+    :root {
+      --accent: #5EEAD4;       /* change this to restyle every highlight */
+      --bg: #0E1116;
+      --bg-band: #12161D;
+      --surface: #151A21;
+      --border: #242B35;
+      --divider: #222832;
+      --chip-border: #2E3642;
+      --button-border: #39414D;
+      --text-strong: #F4F5F7;
+      --text: #E6E8EB;
+      --text-body: #C3C8D0;
+      --text-muted: #A9B0BB;
+      --text-subtle: #8A929E;
+
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: Inter, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    /* ---------- Base ---------- */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { opacity: 0.85; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+    .mono { font-family: var(--font-mono); }
+    .eyebrow { font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
+
+    h1, h2, h3 { font-family: var(--font-display); color: var(--text-strong); margin: 0; }
+    h2.section-title { font-size: 40px; font-weight: 600; letter-spacing: -0.01em; margin: 12px 0 40px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 32px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
+      border-radius: 8px; font-weight: 500;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg); font-weight: 600; }
+    .btn-ghost { border: 1px solid var(--button-border); color: var(--text); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+
+    /* ---------- Header ---------- */
+    .site-header { border-bottom: 1px solid var(--divider); }
+    .site-header .container {
+      padding-top: 20px; padding-bottom: 20px;
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+    }
+    .logo { font-family: var(--font-mono); font-size: 15px; color: var(--text); }
+    .logo span { color: var(--accent); }
+    .nav { display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px; }
+    .nav a { color: var(--text-muted); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding-top: 96px; padding-bottom: 88px;
+      display: flex; flex-wrap: wrap; gap: 56px; align-items: center;
+    }
+    .hero-text { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+    .hero h1 { font-size: clamp(40px, 6vw, 68px); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; }
+    .hero p { margin: 0; font-size: 19px; color: var(--text-muted); max-width: 620px; }
+    .hero-media { flex: 1 1 280px; max-width: 340px; display: flex; flex-direction: column; gap: 14px; }
+    .hero-photo {
+      width: 100%; aspect-ratio: 4 / 5;
+      border-radius: 16px; background: #1A1F27; border: 1px solid #2A313C;
+      display: flex; align-items: center; justify-content: center;
+      color: #6B7380; font-size: 14px; overflow: hidden;
+    }
+    .intro-link { align-self: center; font-size: 15px; font-weight: 500; }
+    .hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+
+    /* ---------- Stats band ---------- */
+    .stats-band { border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); background: var(--bg-band); }
+    .stats {
+      padding-top: 40px; padding-bottom: 40px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px;
+    }
+    .stat-value { font-family: var(--font-display); font-size: 36px; font-weight: 600; color: var(--text-strong); }
+    .stat-label { font-size: 14px; color: var(--text-subtle); }
+
+    /* ---------- Business impact ---------- */
+    .impact { padding-top: 8px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 20px; }
+    .impact-head {
+      display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline;
+      border-top: 1px solid var(--divider); padding-top: 32px;
+    }
+    .impact-head .sub { font-size: 14px; color: var(--text-subtle); }
+    .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .impact-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .impact-value { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.1; color: var(--accent); }
+    .impact-company { font-family: var(--font-mono); font-size: 12px; color: var(--text-strong); }
+    .impact-desc { font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+
+    /* ---------- Sections ---------- */
+    .section { padding-top: 48px; padding-bottom: 48px; }
+    .section.first { padding-top: 96px; }
+
+    /* ---------- Experience ---------- */
+    .jobs { display: flex; flex-direction: column; gap: 16px; }
+    .job { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+    .job-meta { flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px; }
+    .job-tag { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+    .job h3 { font-size: 24px; font-weight: 600; }
+    .job-role { font-size: 14px; color: var(--text-subtle); }
+    .job-link { align-self: flex-start; font-family: var(--font-mono); font-size: 13px; padding: 4px 0; }
+    .job-body { flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+    .job-body p { margin: 0; color: var(--text-body); }
+
+    .clients { display: flex; flex-direction: column; gap: 10px; }
+    .clients-label { font-family: var(--font-mono); font-size: 12px; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.06em; }
+    .client-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .client-link {
+      position: relative; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+      padding: 12px 40px 12px 14px; border: 1px solid var(--chip-border); border-radius: 10px;
+      background: var(--bg-band); transition: border-color .15s, transform .15s, background .15s;
+    }
+    .client-link:hover, .client-link:focus-visible { opacity: 1; border-color: var(--accent); background: var(--bg); transform: translateY(-2px); }
+    .client-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .client-name { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--text-strong); }
+    .client-url { font-family: var(--font-mono); font-size: 12px; color: var(--text-subtle); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .client-arrow { position: absolute; top: 12px; right: 14px; color: var(--accent); transition: transform .15s; }
+    .client-link:hover .client-arrow { transform: translate(2px, -2px); }
+    @media (prefers-reduced-motion: reduce) { .client-link, .client-arrow { transition: none; } .client-link:hover, .client-link:hover .client-arrow { transform: none; } }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .chips span { border: 1px solid var(--chip-border); border-radius: 6px; padding: 4px 10px; }
+
+    /* ---------- Products ---------- */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .product { display: flex; flex-direction: column; gap: 12px; color: var(--text-body); }
+    .product .domain { font-family: var(--font-mono); font-size: 12px; color: var(--text-subtle); }
+    .product .name { font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--text-strong); }
+    .product .stack { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+
+    /* ---------- Stack ---------- */
+    .stack-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px;
+      border-top: 1px solid var(--divider); padding-top: 32px;
+    }
+    .stack-grid h4 { margin: 0 0 8px; font-size: 16px; font-weight: 600; color: var(--text-strong); }
+    .stack-grid p { margin: 0; font-size: 15px; color: var(--text-muted); }
+
+    /* ---------- Recommendations ---------- */
+    .quote { margin: 0; display: flex; flex-direction: column; gap: 20px; }
+    .quote blockquote { margin: 0; font-size: 18px; color: var(--text); }
+    .quote figcaption { font-size: 14px; color: var(--text-subtle); }
+    .quote figcaption strong { color: var(--text-strong); }
+    .recs { align-items: start; }
+    .quote-body { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+    .quote blockquote.is-clamped {
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden;
+    }
+    .quote-toggle {
+      appearance: none; background: none; border: 0; padding: 4px 0; cursor: pointer;
+      font: 500 14px var(--font-mono); color: var(--accent);
+    }
+    .quote-toggle:hover { opacity: 0.85; }
+    .quote-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .quote-toggle[hidden] { display: none; }
+    .quote-author { display: inline-flex; align-items: center; gap: 6px; color: var(--text-strong); font-weight: 600; }
+    .quote-author:hover { opacity: 1; color: var(--accent); }
+    .quote-author svg { width: 14px; height: 14px; fill: currentColor; color: var(--accent); }
+
+    /* ---------- Contact ---------- */
+    .contact { padding-top: 96px; padding-bottom: 72px; }
+    .contact-card {
+      border-radius: 20px; padding: 56px 40px;
+      display: flex; flex-direction: column; gap: 20px; align-items: flex-start;
+    }
+    .contact-card h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 600; line-height: 1.1; max-width: 720px; }
+    .contact-card p { margin: 0; color: var(--text-muted); max-width: 620px; }
+
+    /* ---------- Footer ---------- */
+    .site-footer { border-top: 1px solid var(--divider); }
+    .site-footer .container {
+      padding-top: 28px; padding-bottom: 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: var(--text-subtle);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a href="#top" class="logo">romario.arruda<span>_</span></a>
+      <nav class="nav">
+        <a href="#experience">Experience</a>
+        <a href="#products">Products</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section id="top" class="container hero">
+      <div class="hero-text">
+        <div class="eyebrow">// São Luís, MA, Brazil · Senior Software Engineer · AI Engineer · Founding Engineer</div>
+        <h1>I build the backend that AI products run on.</h1>
+        <p>Senior Software &amp; AI Engineer with 8+ years shipping distributed systems, workflow automation and autonomous AI agents. Often the main backend engineer in the room, taking products from 0 to 1.</p>
+        <div class="btn-row">
+          <a href="#contact" class="btn btn-primary">Get in touch</a>
+          <a href="./romario_resume.pdf" class="btn btn-ghost" download>Download CV</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="hero-photo">
+          <img src="./hero-photo.webp" alt="Romário Arruda" width="800" height="1422" fetchpriority="high">
+        </div>
+        <a class="intro-link" href="https://youtu.be/Ao3vEwppkYo?si=ciT3ierZvbPU0Euf" target="_blank" rel="noopener">▶ Watch a short introduction ↗</a>
+      </div>
+    </section>
+
+    <!-- ===== Stats + business impact ===== -->
+    <section class="stats-band">
+      <div class="container stats">
+        <div><div class="stat-value">8+ years</div><div class="stat-label">Building backend systems</div></div>
+        <div><div class="stat-value">0 → 1</div><div class="stat-label">Founding Engineer at early-stage startup</div></div>
+        <div><div class="stat-value">3 regions</div><div class="stat-label">Teams in Brazil, Europe and the USA</div></div>
+        <div><div class="stat-value">60+</div><div class="stat-label">IT courses and certifications</div></div>
+      </div>
+
+      <div class="container impact">
+        <div class="impact-head">
+          <span class="eyebrow">// Business impact</span>
+          <span class="sub">Funding, revenue, contracts and results my work helped deliver</span>
+        </div>
+        <div class="impact-grid">
+          <div class="impact-card">
+            <div class="impact-value">US$500K</div>
+            <div class="impact-company">TYRELL GLOBAL</div>
+            <div class="impact-desc">Seed round in the product I helped build from 0 → 1. Backend, Infrastructure, AI Agents, GPU Inference infrastructure</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-value">R$500K+</div>
+            <div class="impact-company">ORIGINAL.IO</div>
+            <div class="impact-desc">Revenue the company generated from e-commerce platforms I helped build with backend payment processing, orders, transactional emails and back-office automation</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-value">10+ signed contracts</div>
+            <div class="impact-company">FÁBRICA DE IDEIAS</div>
+            <div class="impact-desc">Won through new projects and features I helped build in the media monitoring and public relations space</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-value">10+ signed contracts</div>
+            <div class="impact-company">ROIT</div>
+            <div class="impact-desc">Won and retained with features I built, including CT-e (transport invoice) support in tax automation space</div>
+          </div>
+          <div class="impact-card">
+            <div class="impact-value">insurance support 200× faster</div>
+            <div class="impact-company">SOSSEGO</div>
+            <div class="impact-desc">Support replies and actions from the AI agent I built from 0 → 1: 99% less response time.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Selected work ===== -->
+    <section id="experience" class="container section first">
+      <div class="eyebrow">01 / Selected work</div>
+      <h2 class="section-title">Where I've made impact</h2>
+
+      <div class="jobs">
+        <article class="card job">
+          <div class="job-meta">
+            <span class="job-tag">AI AGENTS · GPU INFERENCE INFRA · PAYMENTS</span>
+            <h3>Tyrell Global</h3>
+            <span class="job-role">Founding Backend Engineer · May 2025 – July 2026</span>
+            <a class="job-link" href="https://www.tyrell.global" target="_blank" rel="noopener">tyrell.global ↗</a>
+          </div>
+          <div class="job-body">
+            <p>Architected and scaled the core real-time chat with AI Agents & payments orchestration from 0 to 1, driving 40k+ users in a year and along the way creating the product traction behind a US$500k seed round. I owned the end-to-end backend and infrastructure strategy turning ambiguous ideas into a high-traffic, compliant (GDPR, CCPA, LGPD) platform that proved product-market fit to investors.</p>
+            <div class="clients">
+              <span class="clients-label">Live product</span>
+              <div class="client-links">
+                <a class="client-link" href="https://bonbons.ai" target="_blank" rel="noopener">
+                  <span class="client-name">Bonbons AI - Companion platform powered by AI</span>
+                  <span class="client-url">bonbons.ai</span>
+                  <span class="client-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="chips"><span>Event Driven Architecture</span><span>Python/FastAPI</span><span>Pydantic</span><span>Docker</span><span>LangGraph</span><span>OpenAI</span><span>Google AI Studio</span><span>Groq</span><span>Together</span><span>ElevenLabs</span><span>DeepSeek</span><span>LLama guardrails</span><span>GPT OSS</span><span>Cydonia</span><span>Qwen</span><span>SDXL</span><span>Stable Diffusion</span><span>Redis</span><span>Celery</span><span>PostgreSQL/PGVector</span><span>RabbitMQ</span><span>RunPod · ComfyUI</span><span> Langfuse </span><span> Heroku </span><span> Cloudflare </span><span> NewRelic </span><span> PagerDuty </span></div>
+          </div>
+        </article>
+
+        <article class="card job">
+          <div class="job-meta">
+            <span class="job-tag">AI AGENTS · RAG · VECTOR SEARCH · WHATSAPP</span>
+            <h3>Sossego</h3>
+            <span class="job-role">Applied AI Engineer · Oct 2024 – Apr 2025</span>
+            <a class="job-link" href="https://www.sossego.com.br" target="_blank" rel="noopener">sossego.com.br ↗</a>
+          </div>
+          <div class="job-body">
+            <p>Engineered an autonomous AI Customer Support Agent from 0 to 1 in the insurance space that enabled 24/7 operations and reduced response times by 99.58% (240x faster) for insurance customers.</p>
+            <div class="chips"><span>Workflow automation</span><span>Event Driven Architecture</span><span>Python/FastAPI</span><span>Pydantic</span><span>RAG</span><span>Vector search</span><span>LLM observability</span><span>Clickhouse</span><span>PostgreSQL</span><span>OpenAI</span><span>NATS Event Stream</span><span>WhatsApp api</span><span>Docker</span><span>OCI (Oracle)</span><span>ArgoCD</span><span>Prometheus</span><span>Grafana</span></div>
+          </div>
+        </article>
+
+        <article class="card job">
+          <div class="job-meta">
+            <span class="job-tag">DATA EXTRACTION · ETL PIPELINE · OCR · APIs</span>
+            <h3>Sossego</h3>
+            <span class="job-role">Senior Backend Engineer · Oct 2024 – Apr 2025</span>
+            <a class="job-link" href="https://www.sossego.com.br" target="_blank" rel="noopener">sossego.com.br ↗</a>
+          </div>
+          <div class="job-body">
+            <p>Co-engineered a resilient, distributed scraping and data ingestion engine to continuously structure complex insurance data. Besides I also co-engineered a customer-facing API for insurance brokers who are integrating with different insurers. Across our api they easily access the structured data from many different sources.</p>
+            <div class="chips"><span>Workflow automation</span><span>Python</span><span>Jupyter</span><span>Airflow</span><span>Temporal.io</span><span>Playwright</span><span>PostgreSQL</span><span>ClickHouse</span><span>MongoDB</span><span>BigQuery</span><span>NATS</span><span>Google Pub/Sub</span><span>Nodejs/Nestjs</span><span>TypeScript</span><span>Docker</span><span>Redis</span><span>Whisper</span><span>ArgoCD</span><span>Prometheus</span><span>Grafana</span></div>
+          </div>
+        </article>
+
+        <article class="card job">
+          <div class="job-meta">
+            <span class="job-tag">TAXATION · OCR · WORKFLOW AUTOMATION · AI</span>
+            <h3>ROIT</h3>
+            <span class="job-role">Senior Software Engineer · Jun 2022 – Sep 2024</span>
+            <a class="job-link" href="https://roit.ai" target="_blank" rel="noopener">roit.ai ↗</a>
+          </div>
+          <div class="job-body">
+            <p>Engineered core automation, search, and cloud optimizations for a mission-critical Invoice-to-Pay tax platform cutting manual tax review effort by 90%, reducing GCP infrastructure costs by ~30%, and accelerating search latency by 90% (5s to 500ms). I helped transform a heavily manual workflow into a scalable, AI-driven pipeline covering document ingestion, OCR classification, document splitting, structured extraction (OCR + Regex), automated matching against service sheets & purchase orders, and ERP integrations.</p>
+            <div class="chips"><span>OCR</span><span>Google Document AI</span><span>Workflow automation</span><span>Serverless</span><span>Nodejs</span><span>Nestjs</span><span>Typescript</span><span>Google Cloud Run</span><span>Google Cloud Function</span><span>Google Pub/Sub</span><span>Google Cloud Tasks</span><span>Google Api Gateway</span><span>Google Cloud Logging</span><span>Google BigQuery</span><span>Google FireStore</span><span>Google Realtime Database</span><span>MongoDB Atlas</span><span>Docker</span><span>Vuejs</span><span>Microservices</span><span>MicroFrontend</span></div>
+          </div>
+        </article>
+
+        <article class="card job">
+          <div class="job-meta">
+            <span class="job-tag">E-COMMERCE · PAYMENTS · ORDERS · BACKOFFICE</span>
+            <h3>Original IO</h3>
+            <span class="job-role">Senior Backend Engineer · Jun 2021 - May 2022</span>
+            <a class="job-link" href="https://www.original.io/" target="_blank" rel="noopener">www.original.io ↗</a>
+          </div>
+          <div class="job-body">
+            <p>
+              I've worked on large-scale e-commerce projects including <strong>Reserva</strong>, <strong>Alphabeto</strong> and <strong>Bosch</strong>. I designed and implemented scalable backend solutions in orders, shipping, and payments besides apis and services for back-office operations on the platform. Besides I also helped driving infrastructure for some stores that requested integrated blogs.
+              Through these projects I helped Original.io generate over R$ 500,000 in revenue.
+            </p>
+            <div class="clients">
+              <span class="clients-label">Live client stores</span>
+              <div class="client-links">
+                <a class="client-link" href="https://www.usereserva.com" target="_blank" rel="noopener">
+                  <span class="client-name">Reserva</span>
+                  <span class="client-url">usereserva.com</span>
+                  <span class="client-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="client-link" href="https://www.alphabeto.com/mini-me" target="_blank" rel="noopener">
+                  <span class="client-name">Alphabeto</span>
+                  <span class="client-url">alphabeto.com</span>
+                  <span class="client-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="client-link" href="https://www.lojaboschferramentas.com.br" target="_blank" rel="noopener">
+                  <span class="client-name">Bosch</span>
+                  <span class="client-url">lojaboschferramentas.com.br</span>
+                  <span class="client-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="chips"><span>VTEX</span><span>Event-driven</span><span>Nodejs</span><span>Koajs</span><span>VTEX Master Data</span><span>MySQL</span><span>PHP</span><span>WordPress</span><span>AWS S3</span><span>AWS EC2</span><span>AWS SQS</span><span>AWS ECS</span><span>AWS Fargate</span><span>AWS Lambda</span><span>Terraform</span></div>
+          </div>
+        </article>
+
+        <article class="card job">
+          <div class="job-meta">
+            <span class="job-tag">MEDIA MONITORING · OCR · AUDIO TRANSCRIPTION · DATA ENGINEERING · SCRAPING</span>
+            <h3>Fábrica de Idéias</h3>
+            <span class="job-role">Full Stack Engineer · Apr 2018 - Jun 2021</span>
+            <a class="job-link" href="https://fabricadeideias.com" target="_blank" rel="noopener">fabricadeideias.com ↗</a>
+          </div>
+          <div class="job-body">
+            <p>I've helped the company tracking over 100 different news websites across the globe by implementing crawlers and scrapers at scale, operating within proprietary Linux clusters that monitor online media content across text, images, videos, and audio formats. This initiative has enabled the tracking and normalization of approximately 100,000 news items daily. Besides I also helped in the development of the platform's core features that enabled internal collaborators and customers operating within the platform in order to have media monitoring and analisys.</p>
+            <div class="chips"><span>Web Crawlers</span><span>Web Scrapers</span><span>Linux Clusters</span><span>Event-driven Architecture</span><span>Tesseract OCR</span><span>FFmpeg</span><span>Selenium Web Driver</span><span>Python</span><span>Scrapy framework</span><span>Audio Transcription</span><span>PHP</span><span>MySQL</span><span>Laravel</span><span>Nginx</span><span>SQLite</span><span>Portainer</span><span>Docker</span><span>Shell Scripting</span><span>Bootstrap</span><span>Jquery</span><span>Vuejs</span><span>Vuetify</span><span>Quasar Framework</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Products ===== -->
+    <section id="products" class="container section">
+      <div class="eyebrow">02 / Things I'm building</div>
+      <h2 class="section-title">My own products</h2>
+      <div class="grid-2">
+        <a class="card product" href="https://www.shapebot.app" target="_blank" rel="noopener">
+          <span class="domain">shapebot.app ↗</span>
+          <span class="name">ShapeBot AI</span>
+          <span>For B2B: A platform for Brazilian personal trainers to manage interactive workout plans and offers an intuitive mobile experience to their customers.</span>
+          <span>For B2C: A mobile-first PWA for Brazilian final users: snap a photo of a workout sheet or generate it from their own goals and necessities and it becomes an interactive plan with progression, gamification and load insights.</span>
+          <span class="stack">React · Vite · PWA · TanStack Query · Python · FastApi · PostgreSQL · RabbitMQ · LLM</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Stack ===== -->
+    <section id="stack" class="container section">
+      <div class="eyebrow">03 / Toolbox</div>
+      <h2 class="section-title">Stack</h2>
+      <div class="stack-grid">
+        <div><h4>Backend</h4><p>Python, FastAPI, Pydantic, Langchain, LangGraph, TypeScript, Node.js, NestJS</p></div>
+        <div><h4>Data</h4><p>PostgreSQL, PGVector, MongoDB, ClickHouse, Redis, NATS, RabbitMQ, Google Pub/Sub, SQS, Amazon S3, Cloudflare R2</p></div>
+        <div><h4>AI</h4><p>OpenAI, Google GenAI, Groq, ElevenLabs, self-hosted LLMs, Agents, RAG, Claude Code</p></div>
+        <div><h4>Infra &amp; ops</h4><p>AWS, Google Cloud, RunPod for GPUs, Docker, Heroku, Cloudflare, Langfuse, Sentry, New Relic, PagerDuty</p></div>
+      </div>
+    </section>
+
+    <!-- ===== Recommendations ===== -->
+    <section class="container section">
+      <div class="eyebrow" style="padding-bottom: 12px">04 / Recommendations</div>
+      <!-- To add someone's LinkedIn: replace the href of their .quote-author link -->
+      <div class="grid-2 recs">
+        <figure class="card quote">
+          <div class="quote-body">
+          <blockquote class="is-clamped">“I've had the pleasure of working with Romário, and he's one of the best backend engineers I've worked with. Although his title is
+Senior Backend Engineer, I genuinely believe he operates at a Staff Engineer level. He combines deep technical expertise with an
+exceptional product mindset, consistently seeing the bigger picture while breaking complex initiatives into pragmatic, iterative
+deliveries driven by user feedback and data. What stands out most is his informal leadership: he naturally influences technical
+direction, mentors other engineers, builds alignment across teams, and consistently raises the quality of both technical decisions
+and execution without relying on formal authority. On top of that, he's incredibly detail-oriented, collaborative, and always willing
+to teach and support others. I'd confidently recommend Romário to any organization looking for someone who brings not only
+outstanding engineering skills, but also the technical leadership and strategic thinking expected from a Staff Engineer.”</blockquote>
+          <button type="button" class="quote-toggle" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <figcaption><a class="quote-author" href="https://www.linkedin.com/in/larissalinden/" target="_blank" rel="noopener" aria-label="Larissa Linden on LinkedIn">Larissa Linden <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a> · Lead Product Manager</figcaption>
+        </figure>
+        <figure class="card quote">
+          <div class="quote-body">
+          <blockquote class="is-clamped">“Romário worked on the Development team at Fábrica de Ideias. He consistently demonstrated strong knowledge and solutions for
+the demands the team was asked to deliver. His communication is objective and focused on problem resolution, and he brings
+perspectives that differ from what we're typically used to seeing.”</blockquote>
+          <button type="button" class="quote-toggle" aria-expanded="false" hidden>Read more</button>
+          </div>
+          <figcaption><a class="quote-author" href="https://www.linkedin.com/in/weslley-marlei-b3266348/" target="_blank" rel="noopener" aria-label="Weslley Marlei on LinkedIn">Weslley Marlei <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a> · Head of Customer Success</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="container contact">
+      <div class="card contact-card">
+        <div class="eyebrow">05 / Contact</div>
+        <h2>Hiring a Founding, Senior Backend or AI Engineer?</h2>
+        <p>I'm open to remote roles, preferably within early-stage and growth-stage teams. Fluent in English, native in Portuguese and learning Spanish.</p>
+        <div class="btn-row">
+          <a href="mailto:romarioarruda98@gmail.com" class="btn btn-primary">Gmail</a>
+          <a href="https://www.linkedin.com/in/romario-arruda/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/romarioarruda" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <span>© 2026 Romário Arruda</span>
+      <span class="mono">São Luís, MA, Brazil · UTC−3</span>
+    </div>
+  </footer>
+
+  <script>
+    // Show "Read more" only on recommendations whose text overflows the clamp
+    (function () {
+      const items = document.querySelectorAll('.quote-body');
+      function update() {
+        items.forEach(function (body) {
+          const quote = body.querySelector('blockquote');
+          const btn = body.querySelector('.quote-toggle');
+          if (btn.getAttribute('aria-expanded') === 'true') return;
+          btn.hidden = quote.scrollHeight <= quote.clientHeight + 1;
+        });
+      }
+      items.forEach(function (body) {
+        const quote = body.querySelector('blockquote');
+        const btn = body.querySelector('.quote-toggle');
+        btn.addEventListener('click', function () {
+          const open = btn.getAttribute('aria-expanded') === 'true';
+          quote.classList.toggle('is-clamped', open);
+          btn.setAttribute('aria-expanded', String(!open));
+          btn.textContent = open ? 'Read more' : 'Show less';
+          if (open) quote.closest('.quote').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
+      });
+      update();
+      window.addEventListener('resize', update);
+      if (document.fonts) document.fonts.ready.then(update);
+    })();
+  </script>
+
+</body>
+</html>
